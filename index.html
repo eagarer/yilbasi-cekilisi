@@ -68,7 +68,12 @@ input::placeholder{color:#8d6769}
 .facts b{color:var(--pink)}
 #inside .wish{margin-top:26px;max-width:420px;background:var(--paper);color:var(--ink);border-radius:6px;padding:20px 24px;font-size:1.08rem;transform:rotate(-1.5deg);box-shadow:0 12px 26px #04161380;text-wrap:pretty}
 .wish b{display:block;font:900 1.4rem/1.15 var(--display);color:var(--red);margin-bottom:6px;overflow-wrap:anywhere}
-#inside .cardbtn{margin-top:26px;flex:none;background:var(--pink)}
+/* Paylaşım çubuğu: içerik uzasa da ekranın altında hep görünür */
+.cardbtn{position:absolute;z-index:2;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));margin:auto;width:calc(100% - 24px);max-width:440px;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:10px;background:var(--pink);color:var(--ink);box-shadow:0 10px 30px #04161399;font-weight:700;line-height:1.25}
+.cardbtn img{width:38px;height:67px;flex:none;border-radius:4px;transform:rotate(-5deg);background:var(--pine);box-shadow:0 3px 8px #3a101655}
+.cardbtn span{flex:1;min-width:0}
+.cardbtn i{font-style:normal;flex:none;background:var(--pine);color:#fff;border-radius:6px;padding:12px 14px;white-space:nowrap}
+.has-card .inside{padding-bottom:calc(122px + env(safe-area-inset-bottom))}
 #share{z-index:4;background:var(--pine);padding-top:calc(16px + env(safe-area-inset-top));gap:12px}
 #share img{width:auto;max-width:100%;height:auto;max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px);min-height:0;border-radius:6px;box-shadow:0 14px 34px #04161399;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
 #share p{font-size:.98rem}
@@ -132,7 +137,7 @@ input::placeholder{color:#8d6769}
 .open .half.r{animation:hr .95s .8s var(--inout) both}
 .show .inside>*{animation:up .6s var(--out) both}
 .show .inside .wish{animation:wish .7s .6s var(--out) both}
-.show .inside .cardbtn{animation:up .6s 1s var(--out) both}
+.cardbtn{animation:up .6s 1s var(--out) both}
 .show .inside h1{animation:pop .7s .15s var(--out) both}
 @keyframes la{to{transform:scale(.05,.3) rotate(-30deg);opacity:0}}
 @keyframes lb{to{transform:scale(.05,.3) rotate(30deg);opacity:0}}
@@ -147,7 +152,7 @@ input::placeholder{color:#8d6769}
 @keyframes pop{from{opacity:0;transform:scale(.8)}}
 @media(prefers-reduced-motion:reduce){
   .open .pull{animation:fade .3s both}
-  .open .pull *,.show .inside>*,.show .inside .wish,.show .inside .cardbtn,.show .inside h1{animation:none}
+  .open .pull *,.show .inside>*,.show .inside .wish,.cardbtn,.show .inside h1{animation:none}
   @keyframes fade{to{opacity:0}}
 }
 </style>
@@ -222,7 +227,7 @@ input::placeholder{color:#8d6769}
   <div class="panel" id="share" role="dialog" aria-modal="true" aria-label="Yılbaşı kartın" hidden>
     <img id="card" alt="">
     <p id="hint"></p>
-    <div class="row"><button class="btn send" id="send" type="button">Paylaş</button><a class="btn ghost" id="save" download="yilbasi-karti.png">Resmi indir</a></div>
+    <div class="row"><button class="btn send" id="send" type="button">Kartı paylaş</button><a class="btn ghost" id="save" download="yilbasi-karti.png">Resmi indir</a></div>
     <button class="btn close" id="close" type="button">Kapat</button>
   </div>
   <button class="sound" id="sound" type="button" aria-label="Ses" aria-pressed="true">
@@ -450,9 +455,12 @@ function reveal(d) {
   if (d.w) facts.append(el('span', {}, 'Buluşma: ', el('b', { textContent: d.w })));
   $('inside').append(el('p', { textContent: 'Bu yılbaşı hediye alacağın kişi' }), h, ...(facts.childNodes.length ? [facts] : []), el('p', { textContent: 'Aramızda kalsın, kimseye söyleme.' }));
   if (WISHES[d.m]) {
-    const open = el('button', { className: 'btn cardbtn', type: 'button', textContent: "Instagram'da paylaş", onclick: () => shareCard(card, open) });
-    $('inside').append(el('p', { className: 'wish' }, el('b', { textContent: `Mutlu yıllar ${d.f}!` }), WISHES[d.m]), open);
-    const card = makeCard(d.f, WISHES[d.m]);
+    const card = makeCard(d.f, WISHES[d.m]), thumb = el('img', { alt: '' });
+    card.then(c => { thumb.src = c.url; });
+    const open = el('button', { className: 'cardbtn', type: 'button', onclick: () => shareCard(card, open) },
+      thumb, el('span', { textContent: "Yılbaşı kartını Instagram'da paylaşmak ister misin?" }), el('i', { textContent: 'Kartı gör' }));
+    $('inside').append(el('p', { className: 'wish' }, el('b', { textContent: `Mutlu yıllar ${d.f}!` }), WISHES[d.m]));
+    $('inside').after(open); $('gift').classList.add('has-card');
   }
   $('gift').classList.add('show');
   audio.fx('reveal');
@@ -653,7 +661,7 @@ async function shareCard(card, opener) {
   const { file, url, alt } = await card, can = !!navigator.canShare?.({ files: [file] });
   $('card').src = $('save').href = url; $('card').alt = alt;
   $('send').hidden = !can;
-  $('hint').textContent = (can ? "Paylaş'a bas, listeden Instagram'ı seç." : "Resmi indir, Instagram'da hikâyene ekle.") + ' Kime hediye aldığın kartta yazmıyor.';
+  $('hint').textContent = (can ? "Kartı paylaş'a bas, listeden Instagram'ı seç." : "Resmi indir, Instagram'da hikâyene ekle.") + ' Kime hediye aldığın kartta yazmıyor.';
   $('send').onclick = async () => { try { await navigator.share({ files: [file] }); } catch (e) { if (e.name !== 'AbortError') $('hint').textContent = "Paylaşım açılamadı. Resmi indirip Instagram'dan ekleyebilirsin."; } };
   const close = () => { $('share').hidden = true; removeEventListener('keydown', esc); opener.focus({ preventScroll: true }); }, esc = e => { if (e.key === 'Escape') close(); };
   addEventListener('keydown', esc); $('close').onclick = close;
@@ -672,7 +680,7 @@ function snow() {
     for (const k of f) { k.y += dt * k.s * 14 / H; if (k.y > 1.02) k.y = -.02;
       const px = k.x * W + Math.sin(t / 1500 + k.p) * 14, py = k.y * H; x.moveTo(px + k.s, py); x.arc(px, py, k.s, 0, 7); }
     x.fill(); if (G) { if (!G.over || G.score >= GOAL) stepGame(x, dt, W, H); }
-    else if ($('gift').classList.contains('show')) { stepSanta(dt, W); drawSanta(x, H * .88); } requestAnimationFrame(tick);
+    else if ($('gift').classList.contains('show')) { stepSanta(dt, W); drawSanta(x, H - 150); } requestAnimationFrame(tick);
   })(last);
 }
 
