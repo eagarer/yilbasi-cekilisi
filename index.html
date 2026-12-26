@@ -66,8 +66,6 @@ input::placeholder{color:#8d6769}
 .inside h1{font-size:var(--fs,5rem);color:var(--pink);margin:14px 0 26px;max-width:100%;overflow-wrap:anywhere;line-height:1.1}
 .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 32px;margin-bottom:26px;font-size:1.15rem}
 .facts b{color:var(--pink)}
-#inside .wish{margin-top:26px;max-width:420px;background:var(--paper);color:var(--ink);border-radius:6px;padding:20px 24px;font-size:1.08rem;transform:rotate(-1.5deg);box-shadow:0 12px 26px #04161380;text-wrap:pretty}
-.wish b{display:block;font:900 1.4rem/1.15 var(--display);color:var(--red);margin-bottom:6px;overflow-wrap:anywhere}
 /* Paylaşım çubuğu: içerik uzasa da ekranın altında hep görünür */
 .cardbtn{position:absolute;z-index:2;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));margin:auto;width:calc(100% - 24px);max-width:440px;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:10px;background:var(--pink);color:var(--ink);box-shadow:0 10px 30px #04161399;font-weight:700;line-height:1.25}
 .cardbtn img{width:38px;height:67px;flex:none;border-radius:4px;transform:rotate(-5deg);background:var(--pine);box-shadow:0 3px 8px #3a101655}
@@ -136,7 +134,6 @@ input::placeholder{color:#8d6769}
 .open .half.l{animation:hl .95s .8s var(--inout) both}
 .open .half.r{animation:hr .95s .8s var(--inout) both}
 .show .inside>*{animation:up .6s var(--out) both}
-.show .inside .wish{animation:wish .7s .6s var(--out) both}
 .cardbtn{animation:up .6s 1s var(--out) both}
 .show .inside h1{animation:pop .7s .15s var(--out) both}
 @keyframes la{to{transform:scale(.05,.3) rotate(-30deg);opacity:0}}
@@ -148,11 +145,10 @@ input::placeholder{color:#8d6769}
 @keyframes hl{to{transform:translateX(-102%) rotate(-5deg)}}
 @keyframes hr{to{transform:translateX(102%) rotate(5deg)}}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
-@keyframes wish{from{opacity:0;transform:translateY(30px) rotate(3deg)}}
 @keyframes pop{from{opacity:0;transform:scale(.8)}}
 @media(prefers-reduced-motion:reduce){
   .open .pull{animation:fade .3s both}
-  .open .pull *,.show .inside>*,.show .inside .wish,.cardbtn,.show .inside h1{animation:none}
+  .open .pull *,.show .inside>*,.cardbtn,.show .inside h1{animation:none}
   @keyframes fade{to{opacity:0}}
 }
 </style>
@@ -458,8 +454,7 @@ function reveal(d) {
     const card = makeCard(d.f, WISHES[d.m]), thumb = el('img', { alt: '' });
     card.then(c => { thumb.src = c.url; });
     const open = el('button', { className: 'cardbtn', type: 'button', onclick: () => shareCard(card, open) },
-      thumb, el('span', { textContent: "Yılbaşı kartını Instagram'da paylaşmak ister misin?" }), el('i', { textContent: 'Kartı gör' }));
-    $('inside').append(el('p', { className: 'wish' }, el('b', { textContent: `Mutlu yıllar ${d.f}!` }), WISHES[d.m]));
+      thumb, el('span', { textContent: "Sana özel yılbaşı kartın hazır! Instagram'da paylaşmak ister misin?" }), el('i', { textContent: 'Kartı gör' }));
     $('inside').after(open); $('gift').classList.add('has-card');
   }
   $('gift').classList.add('show');
