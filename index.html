@@ -166,7 +166,7 @@ input::placeholder{color:#8d6769}
           <label>Bütçe<input type="text" id="budget" maxlength="40" placeholder="İsteğe bağlı"></label>
           <label>Buluşma<input type="text" id="when" maxlength="40" placeholder="İsteğe bağlı"></label>
         </div>
-        <label class="check"><input type="checkbox" id="apart" checked>Eşler birbirine çıkmasın</label>
+        <label class="check"><input type="checkbox" id="apart" checked>Eşler karşılıklı birbirine çıkmasın</label>
         <label class="check"><input type="checkbox" id="play" checked>İsmi görmek için oyunda puan toplasınlar</label>
         <p class="err" id="err" role="alert"></p>
         <button class="btn main">Çekilişi yap</button>
@@ -277,11 +277,11 @@ function rand(n) {
   do crypto.getRandomValues(a); while (a[0] >= limit);
   return a[0] % n;
 }
-/* 0-1, 2-3, 4-5 eştir. Kurala uymayan karışımı tümden atmak, uygun sonuçları eşit olasılıklı tutar. */
+/* 0-1, 2-3, 4-5 eştir. Biri eşine çıkabilir, ikisi karşılıklı çıkamaz. Kurala uymayan karışımı tümden atmak, uygun sonuçları eşit olasılıklı tutar. */
 function draw(n, apart) {
   for (;;) {
     const p = shuffle([...Array(n).keys()]);
-    if (p.every((to, i) => to !== i && !(apart && to === (i ^ 1)))) return p;
+    if (p.every((to, i) => to !== i && !(apart && to === (i ^ 1) && p[to] === i))) return p;
   }
 }
 
