@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yılbaşı çekilişi</title>
+<meta name="description" content="Sana bir paket var. Aç bakalım kime hediye alıyorsun.">
+<meta property="og:title" content="Sana bir paket var 🎁">
+<meta property="og:description" content="Aç bakalım bu yılbaşı kime hediye alıyorsun.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#c4202f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@144,900,100&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#c4202f; --red-deep:#9d1322; --pink:#ffc9cf; --pink-deep:#f39aa6;
+  --pine:#0f3b33; --pine-deep:#0a2a25; --paper:#fff6ef; --ink:#3a1016;
+  --display:"Fraunces",Georgia,serif; --body:"Figtree",system-ui,sans-serif;
+  --out:cubic-bezier(.23,1,.32,1); --inout:cubic-bezier(.77,0,.175,1);
+  --wrap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23ffc9cf' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M30 14v32M16 22l28 16M44 22L16 38'/%3E%3Cpath d='M90 72l-13 18h8l-11 16h32L95 90h8zM90 106v7'/%3E%3Cg fill='%23ffc9cf' stroke='none'%3E%3Ccircle cx='90' cy='30' r='5'/%3E%3Ccircle cx='30' cy='90' r='5'/%3E%3C/g%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{font:500 1rem/1.5 var(--body);color:var(--ink);background:var(--red);min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent}
+h1,h2{font-variation-settings:"SOFT" 100,"opsz" 144;font-family:var(--display);font-weight:900;line-height:1.05;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button,.btn{cursor:pointer;border:0;touch-action:manipulation;transition:transform .15s var(--out),background-color .15s}
+button:active,.btn:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--pine);outline-offset:3px}
+
+/* Düzenleyen ekranı */
+#host{min-height:100vh;min-height:100dvh;background:var(--wrap) var(--red);padding:clamp(16px,5vw,56px) 16px}
+.sheet{max-width:680px;margin:auto;background:var(--paper);border-radius:6px;padding:clamp(24px,6vw,52px);box-shadow:0 24px 60px #4a050f80}
+.sheet h1{font-size:clamp(2.3rem,9vw,3.7rem);color:var(--red)}
+.lead{margin:14px 0 32px;max-width:48ch}
+.pair{border:0;padding:18px 0;border-top:2px dashed var(--pink-deep);display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;min-width:0}
+.pair .amp{font-variation-settings:"SOFT" 100,"opsz" 144;font:900 1.7rem var(--display);color:var(--red)}
+input[type=text]{width:100%;min-width:0;height:50px;padding:0 14px;font-size:1rem;background:#fff;border:2px solid #dfb9b7;border-radius:6px}
+input[type=text]:focus{outline:0;border-color:var(--pine)}
+input::placeholder{color:#8d6769}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:2px dashed var(--pink-deep);padding-top:22px}
+.extras label{font-weight:600;font-size:.95rem}
+.extras input{margin-top:6px;font-weight:500}
+.check{display:flex;gap:12px;align-items:center;margin:22px 0;font-weight:600;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--pine);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:6px;font-weight:700;text-decoration:none;background:var(--pink);color:var(--ink);white-space:nowrap}
+.btn.main{background:var(--pine);color:#fff;width:100%;min-height:58px;font-size:1.12rem}
+.err{color:var(--red-deep);font-weight:700;min-height:1.5em;margin-bottom:8px}
+.warn{background:#ffe3a8;padding:14px 16px;border-radius:6px;margin-bottom:24px}
+.person{display:flex;align-items:center;gap:10px;padding:14px 0;border-top:2px dashed var(--pink-deep)}
+.person b{font-variation-settings:"SOFT" 100,"opsz" 144;flex:1;min-width:0;overflow-wrap:anywhere;font:900 1.35rem/1.15 var(--display)}
+.person .sent{display:block;font:600 .85rem var(--body);color:#17685a}
+.foot{border-top:2px dashed var(--pink-deep);padding-top:22px;display:grid;gap:16px}
+.foot .btn{justify-self:start}
+@media(hover:hover){.btn:hover{background:var(--pink-deep)}.btn.main:hover{background:var(--pine-deep)}}
+@media(max-width:520px){.person{flex-wrap:wrap}.person b{font-variation-settings:"SOFT" 100,"opsz" 144;flex-basis:100%}.person .btn{flex:1}.pair{gap:8px}}
+
+/* Hediye ekranı */
+#gift{position:fixed;inset:0;overflow:hidden;background:var(--pine);color:var(--paper)}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.inside{position:absolute;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;padding:calc(66px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));visibility:hidden}
+.inside p{font-size:1.15rem;max-width:32ch}
+.inside h1{font-size:var(--fs,5rem);color:var(--pink);margin:14px 0 26px;max-width:100%;overflow-wrap:anywhere;line-height:1.1}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 32px;margin-bottom:26px;font-size:1.15rem}
+.facts b{color:var(--pink)}
+#inside .wish{margin-top:26px;max-width:420px;background:var(--paper);color:var(--ink);border-radius:6px;padding:20px 24px;font-size:1.08rem;transform:rotate(-1.5deg);box-shadow:0 12px 26px #04161380;text-wrap:pretty}
+.wish b{display:block;font:900 1.4rem/1.15 var(--display);color:var(--red);margin-bottom:6px;overflow-wrap:anywhere}
+#inside .cardbtn{margin-top:26px;flex:none;background:var(--pink)}
+#share{z-index:4;background:var(--pine);padding-top:calc(16px + env(safe-area-inset-top));gap:12px}
+#share img{width:auto;max-width:100%;height:auto;max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px);min-height:0;border-radius:6px;box-shadow:0 14px 34px #04161399;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+#share p{font-size:.98rem}
+#share .row{display:flex;gap:10px}
+#share .row .btn{flex:1}
+#share .send{background:var(--pink);color:var(--ink);width:auto;min-height:50px;font-size:1rem}
+#share .ghost{background:#ffffff1f;color:var(--paper);min-height:50px}
+#share .close{background:none;color:var(--paper);width:auto;text-decoration:underline;text-underline-offset:4px}
+.half{position:absolute;top:0;bottom:0;width:50.2%;background:var(--red);overflow:hidden}
+.half::before{content:"";position:absolute;top:0;bottom:0;width:100vw;background:var(--wrap) center}
+.half.l{left:0}.half.l::before{left:0}
+.half.r{right:0}.half.r::before{right:0}
+.rib{position:absolute;background:linear-gradient(90deg,var(--pink-deep),var(--pink) 22% 78%,var(--pink-deep))}
+.rib.v{top:0;bottom:0;left:50%;width:clamp(44px,9vmin,76px);margin-left:calc(clamp(44px,9vmin,76px)/-2)}
+.rib.h{left:0;right:0;top:42%;height:clamp(44px,9vmin,76px);margin-top:calc(clamp(44px,9vmin,76px)/-2);background:linear-gradient(var(--pink-deep),var(--pink) 22% 78%,var(--pink-deep))}
+.pull{position:absolute;inset:0;width:100%;height:100%;background:none;display:block}
+.pull:active{transform:none}
+.pull:focus-visible{outline-offset:-8px;outline-color:#fff}
+.bow{position:absolute;left:50%;top:42%;width:min(74vw,46vh,420px);transform:translate(-50%,-52%);filter:drop-shadow(0 10px 14px #5e071599)}
+.bow svg{display:block;width:100%;overflow:visible;transition:transform .15s var(--out)}
+.pull:active .bow svg{transform:scale(.96)}
+.loop,.tail,.knot{transform-box:view-box;transform-origin:200px 130px}
+.tag{position:absolute;left:50%;top:calc(42% + min(24vw,15vh,136px));transform:translateX(-50%) rotate(-3deg);background:var(--paper);color:var(--ink);padding:22px 28px 18px;border-radius:6px;width:max-content;max-width:min(84vw,400px);box-shadow:0 12px 26px #5e071580}
+.tag::before{content:"";position:absolute;left:50%;top:8px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--red-deep)}
+.tag strong{font-variation-settings:"SOFT" 100,"opsz" 144;display:block;font:900 clamp(1.7rem,7vw,2.5rem)/1.12 var(--display);color:var(--red);overflow-wrap:anywhere;margin:4px 0 8px}
+.tag span{display:block}
+.show .inside{visibility:visible}
+.sound{position:absolute;z-index:3;top:calc(14px + env(safe-area-inset-top));right:14px;width:48px;height:48px;padding:12px;border-radius:50%;background:var(--paper);color:var(--ink)}
+.sound svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sound .off,.sound[aria-pressed=false] .on{display:none}.sound[aria-pressed=false] .off{display:inline}
+#game{position:absolute;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;animation:fadein .4s both}
+#game.playing{cursor:none}
+.top{max-width:520px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 16px 0}
+.hud{display:flex;justify-content:space-between;align-items:center;height:48px;margin-right:60px;font-weight:700;font-variant-numeric:tabular-nums}
+.hud b{font:900 2.2rem/1 var(--display);color:var(--pink)}
+.bar{height:12px;margin-top:10px;border-radius:6px;background:#29524a;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--pink);transform-origin:0 50%;transform:scaleX(0);transition:transform .25s var(--out)}
+.panel{position:absolute;inset:0;overflow:auto;touch-action:pan-y;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;padding:calc(72px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
+.panel>*{width:100%;max-width:380px;flex:none}
+.panel h2{font-size:clamp(2rem,9vw,2.7rem);color:var(--pink);margin-bottom:12px}
+.panel .btn.main{background:var(--pink);color:var(--ink);margin-top:22px}
+.rules{list-style:none;padding:0;margin:20px 0;display:grid;gap:8px;text-align:left}
+.rules li{display:flex;align-items:center;gap:14px}
+.rules canvas{width:48px;height:48px;flex:none}
+.rules b{margin-left:auto;font:900 1.35rem/1 var(--display);color:var(--pink);white-space:nowrap}
+@media(orientation:landscape) and (max-height:500px){
+  .panel{padding-top:calc(16px + env(safe-area-inset-top))}
+  .panel>*{max-width:520px}.rules{grid-template-columns:1fr 1fr;gap:4px 28px;margin:10px 0}.rules canvas{width:38px;height:38px}
+  .panel .btn.main{margin-top:10px;min-height:48px}
+}
+#skip{margin-top:10px;background:none;color:var(--paper);text-decoration:underline;text-underline-offset:4px}
+@keyframes fadein{from{opacity:0}}
+.open .pull{pointer-events:none}
+.open .loop.a{animation:la .5s var(--inout) both}
+.open .loop.b{animation:lb .5s var(--inout) both}
+.open .tail,.open .knot{animation:gone .3s .3s ease-out both}
+.open .tag{animation:tag .5s .1s cubic-bezier(.5,0,.8,.4) both}
+.open .rib.h{animation:rh .5s .4s var(--inout) both}
+.open .rib.v{animation:rv .5s .5s var(--inout) both}
+.open .half.l{animation:hl .95s .8s var(--inout) both}
+.open .half.r{animation:hr .95s .8s var(--inout) both}
+.show .inside>*{animation:up .6s var(--out) both}
+.show .inside .wish{animation:wish .7s .6s var(--out) both}
+.show .inside .cardbtn{animation:up .6s 1s var(--out) both}
+.show .inside h1{animation:pop .7s .15s var(--out) both}
+@keyframes la{to{transform:scale(.05,.3) rotate(-30deg);opacity:0}}
+@keyframes lb{to{transform:scale(.05,.3) rotate(30deg);opacity:0}}
+@keyframes gone{to{transform:scale(.6);opacity:0}}
+@keyframes tag{to{transform:translate(-50%,90vh) rotate(14deg)}}
+@keyframes rh{to{transform:translateX(100%)}}
+@keyframes rv{to{transform:translateY(-100%)}}
+@keyframes hl{to{transform:translateX(-102%) rotate(-5deg)}}
+@keyframes hr{to{transform:translateX(102%) rotate(5deg)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes wish{from{opacity:0;transform:translateY(30px) rotate(3deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+@media(prefers-reduced-motion:reduce){
+  .open .pull{animation:fade .3s both}
+  .open .pull *,.show .inside>*,.show .inside .wish,.show .inside .cardbtn,.show .inside h1{animation:none}
+  @keyframes fade{to{opacity:0}}
+}
+</style>
+</head>
+<body>
+
+<main id="host" hidden>
+  <div class="sheet">
+    <section id="setup">
+      <h1>Kim kime hediye alıyor?</h1>
+      <p class="lead">Altı ismi yaz, çekilişi yap. Herkese yalnızca kendi sonucunu gösteren bir paket linki gönderirsin.</p>
+      <form id="form" novalidate autocomplete="off">
+        <div id="pairs"></div>
+        <div class="extras">
+          <label>Bütçe<input type="text" id="budget" maxlength="40" placeholder="İsteğe bağlı"></label>
+          <label>Buluşma<input type="text" id="when" maxlength="40" placeholder="İsteğe bağlı"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="apart" checked>Eşler birbirine çıkmasın</label>
+        <label class="check"><input type="checkbox" id="play" checked>İsmi görmek için oyunda puan toplasınlar</label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn main">Çekilişi yap</button>
+      </form>
+    </section>
+    <section id="links" hidden>
+      <h1 tabindex="-1" id="linksTitle" style="outline:0">Paketler hazır</h1>
+      <p class="lead">Her paketi sahibine gönder. Kendi linkini kopyalayıp aç, diğerlerine bakma.</p>
+      <p class="warn" id="local" hidden>Sayfa şu an yalnızca bu bilgisayarda çalışıyor, linkler başka telefonda açılmaz. Önce sayfayı internete koy, çekilişi orada yap.</p>
+      <div id="people"></div>
+      <div class="foot">
+        <p>Linkler bu tarayıcıda saklanır, sayfayı kapatsan da kaybolmaz.</p>
+        <button class="btn" id="again" type="button">Yeni çekiliş yap</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<main id="gift" hidden>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="inside" id="inside" aria-live="polite"></div>
+  <button class="pull" id="pull" type="button">
+    <span class="half l"></span><span class="half r"></span>
+    <span class="rib v"></span><span class="rib h"></span>
+    <span class="bow" aria-hidden="true">
+      <svg viewBox="0 0 400 260">
+        <g class="tail" fill="#f39aa6"><path d="M190 135 108 246l38-4 12 18 56-112z"/><path d="M210 135l82 111-38-4-12 18-56-112z"/></g>
+        <g class="loop a"><path fill="#ffc9cf" d="M200 130C150 40 40 10 16 62c-22 48 20 132 70 128 46-4 90-34 114-60z"/><path fill="#e27988" d="M188 128C140 82 72 58 54 86c-14 24 12 70 44 68 34-2 68-16 90-26z"/></g>
+        <g class="loop b"><path fill="#ffc9cf" d="M200 130c50-90 160-120 184-68 22 48-20 132-70 128-46-4-90-34-114-60z"/><path fill="#e27988" d="M212 128c48-46 116-70 134-42 14 24-12 70-44 68-34-2-68-16-90-26z"/></g>
+        <rect class="knot" x="170" y="98" width="60" height="64" rx="18" fill="#ffdce0"/>
+      </svg>
+    </span>
+    <span class="tag"><span>Bu paket senin</span><strong id="who"></strong><span>Sesi aç ve dokun</span></span>
+  </button>
+  <section id="game" hidden>
+    <div class="top" id="top" hidden>
+      <div class="hud"><span><b id="score">0</b> <span id="goal"></span></span><span id="time"></span></div>
+      <div class="bar" id="bar"><i id="fill"></i></div>
+    </div>
+    <div class="panel" id="intro">
+      <h2>İsmi hak et!</h2>
+      <p id="rule"></p>
+      <ul class="rules" id="rules"></ul>
+      <p>Altın paketleri yalnızca Noel Baba atar, gözün onda olsun!</p>
+      <button class="btn main" id="go" type="button">Hazırım, başlayalım</button>
+    </div>
+    <div class="panel" id="retry" hidden>
+      <h2>Süre doldu</h2>
+      <p id="result" role="status"></p>
+      <button class="btn main" id="more" type="button">Tekrar dene</button>
+      <button class="btn" id="skip" type="button">İsmi yine de göster</button>
+    </div>
+  </section>
+  <div class="panel" id="share" role="dialog" aria-modal="true" aria-label="Yılbaşı kartın" hidden>
+    <img id="card" alt="">
+    <p id="hint"></p>
+    <div class="row"><button class="btn send" id="send" type="button">Paylaş</button><a class="btn ghost" id="save" download="yilbasi-karti.png">Resmi indir</a></div>
+    <button class="btn close" id="close" type="button">Kapat</button>
+  </div>
+  <button class="sound" id="sound" type="button" aria-label="Ses" aria-pressed="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path class="off" d="M17 9.500l5 5M22 9.500l-5 5"/></svg>
+  </button>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const KEY = 'yilbasi-cekilis';
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } },
+  set(v) { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch {} }
+};
+
+/* Linkteki sonuç göz ucuyla okunmasın diye karıştırılır; bu gerçek bir şifreleme değildir. */
+function pack(data) {
+  const body = new TextEncoder().encode(JSON.stringify(data));
+  const key = crypto.getRandomValues(new Uint8Array(8));
+  const all = [...key, ...body.map((b, i) => b ^ key[i % 8] ^ (i * 31 & 255))];
+  return btoa(String.fromCharCode(...all)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function unpack(text) {
+  const raw = Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  const key = raw.slice(0, 8);
+  const d = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(raw.slice(8).map((b, i) => b ^ key[i % 8] ^ (i * 31 & 255))));
+  if (typeof d.f !== 'string' || typeof d.t !== 'string') throw new Error('bozuk');
+  return d;
+}
+
+/* Çekilişte karıştırılıp dağıtılır, altı kişiye altı farklı mesaj düşer. */
+const WISHES = [
+  'Bu yıl güzel haberler hep sana gelsin, en çok da hiç beklemediğin anda.',
+  'Yeni yılda kahven sıcak, yolların açık, sofran kalabalık olsun.',
+  'Ertelediğin ne varsa bu yıl sırası gelsin. İçlerinden en güzeli ilk olsun.',
+  'Yeni yıl sana bol kahkaha getirsin, karnın ağrıyana kadar güldüğün akşamlar çoğalsın.',
+  'Bu yıl kendine de biraz hediye ver: daha çok uyku, daha az telaş, bol bol keyif.',
+  'Yeni yılda gitmek istediğin yerlere git, sevdiklerin de hep yanında olsun.',
+  'Dilediğin şey neyse bu yıl sana doğru yola çıksın. Hem de geyikli kızakla, en hızlısından.',
+  'Yeni yılın sağlıkla başlasın, huzurla sürsün, güzel anılarla dolup taşsın.',
+  'Bu yıl şansın yaver gitsin, cesaretin bol olsun. Gerisini sen zaten halledersin.',
+  'Geçen yılın yorgunluğu eskide kalsın. Yeni yıl sana hafiflik ve taze bir heyecan getirsin.',
+  'Yeni yılda küçük şeyler seni mutlu etsin, büyük şeyler de yoluna girsin.',
+  'İyi ki varsın. Bu yıl, etrafına verdiğin güzelliğin iki katı sana geri dönsün.'
+];
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function rand(n) {
+  const limit = Math.floor(2 ** 32 / n) * n, a = new Uint32Array(1);
+  do crypto.getRandomValues(a); while (a[0] >= limit);
+  return a[0] % n;
+}
+/* 0-1, 2-3, 4-5 eştir. Kurala uymayan karışımı tümden atmak, uygun sonuçları eşit olasılıklı tutar. */
+function draw(n, apart) {
+  for (;;) {
+    const p = shuffle([...Array(n).keys()]);
+    if (p.every((to, i) => to !== i && !(apart && to === (i ^ 1)))) return p;
+  }
+}
+
+/* Düzenleyen */
+function host() {
+  $('host').hidden = false;
+  for (let i = 0; i < 3; i++) {
+    const input = k => { const n = el('input', { type: 'text', maxLength: 30, placeholder: 'İsim', className: 'name' }); n.setAttribute('aria-label', `${i + 1}. çift, ${k}. kişi`); return n; };
+    $('pairs').append(el('div', { className: 'pair' }, input(1), el('span', { className: 'amp', textContent: '&' }), input(2)));
+  }
+  const names = [...document.querySelectorAll('.name')];
+  $('form').onsubmit = e => {
+    e.preventDefault();
+    const v = names.map(n => n.value.trim().replace(/\s+/g, ' '));
+    const low = v.map(x => x.toLocaleLowerCase('tr'));
+    const empty = v.findIndex(x => !x), dup = low.findIndex((x, i) => low.indexOf(x) !== i);
+    if (empty >= 0) { $('err').textContent = 'Altı ismi de yazman gerekiyor.'; return names[empty].focus(); }
+    if (dup >= 0) { $('err').textContent = `İki tane ${v[dup]} var. Karışmasın diye soyadının baş harfini ekle.`; return names[dup].focus(); }
+    $('err').textContent = '';
+    const p = draw(6, $('apart').checked);
+    const wish = shuffle([...WISHES.keys()]);
+    const state = v.map((f, i) => ({ name: f, code: pack({ f, t: v[p[i]], b: $('budget').value.trim(), w: $('when').value.trim(), g: $('play').checked ? 1 : 0, m: wish[i] }), sent: false }));
+    store.set(state);
+    showLinks(state);
+    $('linksTitle').focus(); scrollTo(0, 0);
+  };
+  let armed;
+  $('again').onclick = () => {
+    if (!armed) { armed = setTimeout(() => { armed = 0; $('again').textContent = 'Yeni çekiliş yap'; }, 4000); $('again').textContent = 'Eski linkler geçersiz sayılacak, emin misin?'; return; }
+    clearTimeout(armed); armed = 0; $('again').textContent = 'Yeni çekiliş yap';
+    store.set(null); $('links').hidden = true; $('setup').hidden = false;
+  };
+  const saved = store.get();
+  if (Array.isArray(saved)) showLinks(saved);
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  const t = el('textarea', { value: text }); document.body.append(t); t.select();
+  const ok = document.execCommand('copy'); t.remove(); return ok;
+}
+function showLinks(state) {
+  $('setup').hidden = true; $('links').hidden = false;
+  $('local').hidden = !(location.protocol === 'file:' || /^(localhost|127\.)/.test(location.hostname));
+  $('people').replaceChildren(...state.map(s => {
+    const url = location.href.split('#')[0] + '#' + s.code;
+    const label = el('span', { className: 'sent', textContent: 'Gönderildi', hidden: !s.sent });
+    const mark = () => { s.sent = true; label.hidden = false; store.set(state); };
+    const cp = el('button', { className: 'btn', type: 'button', textContent: 'Linki kopyala' });
+    cp.onclick = async () => { cp.textContent = await copy(url) ? 'Kopyalandı' : 'Kopyalanamadı'; setTimeout(() => cp.textContent = 'Linki kopyala', 1600); };
+    const wa = el('a', { className: 'btn', target: '_blank', rel: 'noopener', textContent: 'WhatsApp', onclick: mark,
+      href: 'https://wa.me/?text=' + encodeURIComponent(`${s.name}, yılbaşı çekilişi paketin hazır 🎁 Yalnızken aç: ${url}`) });
+    cp.setAttribute('aria-label', `${s.name} için linki kopyala`); wa.setAttribute('aria-label', `${s.name} için WhatsApp ile gönder`);
+    return el('div', { className: 'person' }, el('b', {}, s.name, label), cp, wa);
+  }));
+}
+
+/* Ses: müzik ve efektler tarayıcıda üretilir. Melodiler telifsiz (Jingle Bells, Deck the Halls). */
+const SONGS = [
+  { tune: 'E1 E1 E2|E1 E1 E2|E1 G1 C1.5 D.5|E4|F1 F1 F1.5 F.5|F1 E1 E1 E.5 E.5|E1 D1 D1 E1|D2 G2|E1 E1 E2|E1 E1 E2|E1 G1 C1.5 D.5|E4|F1 F1 F1.5 F.5|F1 E1 E1 E.5 E.5|G1 G1 F1 D1|C4',
+    chords: 'C C|C C|C C|C C|F F|C C|D D|G G|C C|C C|C C|C C|F F|C C|G G|C C' },
+  { tune: 'G1.5 F.5 E1 D1|C1 D1 E1 C1|D.5 E.5 F.5 D.5 E1.5 D.5|C1 B-1 C2|G1.5 F.5 E1 D1|C1 D1 E1 C1|D.5 E.5 F.5 D.5 E1.5 D.5|C1 B-1 C2|D1.5 E.5 F1 D1|E1.5 F.5 G1 D1|E.5 F#.5 G1 A.5 B.5 C+1|B1 A1 G2|G1.5 F.5 E1 D1|C1 D1 E1 C1|A.5 A.5 A.5 A.5 G1.5 F.5|E1 D1 C2',
+    chords: 'C C|C C|G C|G C|C C|C C|G C|G C|G G|C G|C D|G G|C C|C C|F C|G C' }
+];
+const SEMI = { C: 0, D: 2, E: 4, F: 5, 'F#': 6, G: 7, A: 9, B: 11 };
+const CHORD = { C: [48, 64, 67], F: [41, 60, 69], G: [43, 62, 67], D: [50, 60, 66] };
+const BEAT = .34;
+const SCORE = [], LOOP = SONGS.reduce((start, song) => {
+  let t = start;
+  for (const m of song.tune.matchAll(/([A-G]#?)([+-]?)([\d.]+)/g)) {
+    SCORE.push({ t, m: 72 + SEMI[m[1]] + (m[2] === '+' ? 12 : m[2] === '-' ? -12 : 0), v: .2, d: 1.3 }); t += +m[3];
+  }
+  song.chords.split(/[| ]/).forEach((c, i) => { const [bass, ...up] = CHORD[c], at = start + i * 2;
+    SCORE.push({ t: at, m: bass, v: .16, d: .9 }, ...up.map(m => ({ t: at + 1, m, v: .05, d: .5 })), { t: at, bell: 1 }, { t: at + 1, bell: 1 }); });
+  return t;
+}, 0);
+SCORE.sort((a, b) => a.t - b.t);
+
+const audio = {
+  on: (() => { try { return localStorage.getItem('yilbasi-ses') !== '0'; } catch { return true; } })(),
+  start() {
+    if (this.ctx) return;
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+    const c = this.ctx = new C();
+    this.master = c.createGain(); this.master.gain.value = this.on ? .8 : 0;
+    this.master.connect(c.createDynamicsCompressor()).connect(c.destination);
+    this.music = c.createGain(); this.music.connect(this.master);
+    const echo = c.createDelay(1), wet = c.createGain(); echo.delayTime.value = BEAT / 2; wet.gain.value = .22;
+    this.music.connect(echo); echo.connect(wet).connect(echo); wet.connect(this.master);
+    const n = this.noise = c.createBuffer(1, c.sampleRate, c.sampleRate), d = n.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    c.resume();
+    document.addEventListener('visibilitychange', () => document.hidden ? c.suspend() : c.resume());
+  },
+  toggle() {
+    this.on = !this.on; try { localStorage.setItem('yilbasi-ses', this.on ? '1' : '0'); } catch {}
+    if (this.ctx) { this.ctx.resume(); this.master.gain.setTargetAtTime(this.on ? .8 : 0, this.ctx.currentTime, .03); }
+  },
+  /* Müzik kutusu tınısı */
+  note(m, at, v, d, out = this.master) {
+    const c = this.ctx, f = 440 * 2 ** ((m - 69) / 12);
+    for (const [k, a] of [[1, 1], [4, .18]]) {
+      const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f * k;
+      g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(v * a, at + .005); g.gain.exponentialRampToValueAtTime(.0001, at + d / Math.sqrt(k));
+      o.connect(g).connect(out); o.start(at); o.stop(at + d);
+    }
+  },
+  hiss(at, d, from, to, v, type = 'bandpass', out = this.master) {
+    const c = this.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = this.noise; s.loop = true; f.type = type;
+    f.frequency.setValueAtTime(from, at); f.frequency.exponentialRampToValueAtTime(to, at + d);
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(v, at + d * .15); g.gain.exponentialRampToValueAtTime(.0001, at + d);
+    s.connect(f).connect(g).connect(out); s.start(at, Math.random() * .5); s.stop(at + d);
+  },
+  play(wait) {
+    if (!this.ctx || this.timer) return;
+    let i = 0, zero = this.ctx.currentTime + wait;
+    this.timer = setInterval(() => {
+      for (;;) {
+        const n = SCORE[i], at = zero + n.t * BEAT;
+        if (at > this.ctx.currentTime + 1.2) break;
+        if (at >= this.ctx.currentTime) n.bell ? this.hiss(at, .09, 8000, 9000, .035, 'highpass', this.music) : this.note(n.m, at, n.v, n.d, this.music);
+        if (++i === SCORE.length) { i = 0; zero += LOOP * BEAT; }
+      }
+    }, 200);
+  },
+  fx(name, k = 0) {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime + .01;
+    if (name === 'open') {
+      this.hiss(t, .45, 500, 3500, .35); this.hiss(t + .4, .5, 900, 5000, .3);
+      for (let i = 0; i < 16; i++) this.hiss(t + .85 + i * .045 + Math.random() * .02, .05, 2500 + Math.random() * 3000, 1500, .5);
+    }
+    if (name === 'catch') { const m = [72, 74, 76, 79, 81, 84, 86, 88, 91, 96][k % 10]; this.note(m, t, .3, .5); this.note(m + 7, t + .06, .2, .5); }
+    if (name === 'coal') { this.hiss(t, .25, 400, 80, .9, 'lowpass'); this.note(40, t, .5, .3); this.note(39, t + .12, .5, .35); }
+    if (name === 'sleigh') for (let i = 0; i < 8; i++) { this.hiss(t + i * .13, .1, 7000, 9000, .1, 'highpass'); this.note(i % 2 ? 98 : 100, t + i * .13, .035, .15); }
+    if (name === 'miss') this.note(55, t, .2, .25);
+    if (name === 'reveal') {
+      this.music.gain.setTargetAtTime(.25, t, .05); this.music.gain.setTargetAtTime(1, t + 1.6, .5);
+      [60, 64, 67, 72, 76, 79, 84].forEach((m, i) => this.note(m, t + i * .07, .26, 1.4));
+      [72, 76, 79, 84].forEach(m => this.note(m, t + .6, .2, 2)); this.hiss(t + .55, 1.2, 6000, 10000, .12, 'highpass');
+    }
+  }
+};
+
+/* Hediye */
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function gift(d) {
+  $('gift').hidden = false; document.title = 'Sana bir paket var';
+  $('who').textContent = d.f;
+  const label = () => $('sound').setAttribute('aria-pressed', audio.on);
+  label(); $('sound').onclick = () => { audio.toggle(); label(); };
+  $('pull').onclick = () => {
+    if ($('gift').classList.contains('open')) return;
+    audio.start(); audio.fx('open'); audio.play(1.7);
+    $('gift').classList.add('open');
+    snow();
+    setTimeout(() => { $('pull').hidden = true; }, calm() ? 300 : 1900);
+    setTimeout(() => d.g && !calm() ? playGame(() => reveal(d)) : reveal(d), calm() ? 0 : 1400);
+  };
+}
+function reveal(d) {
+  const longest = Math.max(...d.t.split(' ').map(w => w.length), d.t.length / 2);
+  const h = el('h1', { textContent: d.t });
+  h.style.setProperty('--fs', `clamp(1.8rem, ${Math.min(24, 125 / longest)}vw, min(8.5rem, 20vh))`);
+  const facts = el('div', { className: 'facts' });
+  if (d.b) facts.append(el('span', {}, 'Bütçe: ', el('b', { textContent: d.b })));
+  if (d.w) facts.append(el('span', {}, 'Buluşma: ', el('b', { textContent: d.w })));
+  $('inside').append(el('p', { textContent: 'Bu yılbaşı hediye alacağın kişi' }), h, ...(facts.childNodes.length ? [facts] : []), el('p', { textContent: 'Aramızda kalsın, kimseye söyleme.' }));
+  if (WISHES[d.m]) {
+    const open = el('button', { className: 'btn cardbtn', type: 'button', textContent: "Instagram'da paylaş", onclick: () => shareCard(card, open) });
+    $('inside').append(el('p', { className: 'wish' }, el('b', { textContent: `Mutlu yıllar ${d.f}!` }), WISHES[d.m]), open);
+    const card = makeCard(d.f, WISHES[d.m]);
+  }
+  $('gift').classList.add('show');
+  audio.fx('reveal');
+}
+
+/* Mini oyun: süre bitmeden GOAL puana ulaşan ismi görür, ulaşamayan yeniden dener. */
+const GOAL = 230, SECONDS = 30, POINTS = { gift: 10, gold: 25, coal: -15, miss: -10 };
+const BASKET = 28, ITEM = .78; /* Sepetin yarı genişliği (390 piksellik ekranda) ve düşenlerin ölçeği. */
+const SPEEDUP = .8, COAL = .4, SPAWN = .52; /* Süre sonuna dek hızlanma oranı, kömür olasılığı, en kısa düşme aralığı (sn). */
+const THROW = .45; /* Noel Baba'nın hediyeyi ne kadar yana savurduğu (alan genişliğine oranla). */
+const FREE_AFTER = 5; /* Bu kadar denemede olmazsa isim yine de gösterilebilir. */
+let G = null;
+function playGame(done) {
+  let tries = 0;
+  const quit = new AbortController(), on = (t, f) => addEventListener(t, f, { signal: quit.signal });
+  const end = () => { quit.abort(); G = null; $('game').hidden = true; done(); };
+  const paint = () => { $('score').textContent = G.score; $('fill').style.transform = `scaleX(${Math.min(1, G.score / GOAL)})`; };
+  const round = () => {
+    $('intro').hidden = $('retry').hidden = true; $('top').hidden = false; $('game').classList.add('playing');
+    santa = null;
+    G = { x: innerWidth / 2, dir: 0, items: [], pops: [], next: .3, got: 0, score: 0, left: SECONDS, shownLeft: -1, stun: 0, over: false,
+      add(kind, at, y) {
+        const pts = POINTS[kind];
+        this.score = Math.max(0, this.score + pts); paint();
+        this.pops.push({ x: at, y, t: 0, text: (pts > 0 ? '+' : '−') + Math.abs(pts), bad: pts < 0 });
+      },
+      hit(k, y) {
+        this.add(k.kind, k.x, y);
+        if (k.kind === 'coal') { this.stun = .8; navigator.vibrate?.(80); return audio.fx('coal'); }
+        audio.fx('catch', this.got++);
+        if (this.score >= GOAL) { this.over = true; this.items = []; setTimeout(end, 900); }
+      },
+      miss(k, y) { this.add('miss', k.x, y); audio.fx('miss'); },
+      clock() {
+        const n = Math.ceil(this.left);
+        if (n !== this.shownLeft) { this.shownLeft = n; $('time').textContent = `${n} sn`; }
+        if (this.left > 0) return;
+        this.over = true; this.items = []; tries++;
+        $('result').textContent = `${this.score} puan topladın. İsmi görmek için ${GOAL} puan gerekiyor.`;
+        $('skip').hidden = tries < FREE_AFTER; $('retry').hidden = false; $('game').classList.remove('playing'); $('more').focus({ preventScroll: true });
+      } };
+    paint();
+  };
+  $('rule').textContent = `${SECONDS} saniyede ${GOAL} puana ulaş, kime hediye alacağını öğren.`;
+  $('rules').replaceChildren(...[['gift', 'Hediye'], ['gold', 'Altın paket'], ['coal', 'Kömür'], ['miss', 'Kaçan hediye']].map(([kind, text]) => {
+    const c = el('canvas', { width: 144, height: 144 }), x = c.getContext('2d'), pts = POINTS[kind];
+    x.scale(2.6, 2.6); if (kind === 'miss') x.globalAlpha = .4;
+    drawItem(x, { x: 27.7, y: kind === 'coal' ? 28 : 31, a: 0, kind: kind === 'miss' ? 'gift' : kind });
+    return el('li', {}, c, text, el('b', { textContent: (pts > 0 ? '+' : '−') + Math.abs(pts) }));
+  }));
+  $('goal').textContent = `/ ${GOAL} puan`;
+  const move = e => { if (G) G.x = e.clientX; };
+  on('pointermove', move); on('pointerdown', move);
+  on('keydown', e => { if (G && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); G.dir = e.key === 'ArrowLeft' ? -1 : 1; } });
+  on('keyup', e => { if (G && /^Arrow(Left|Right)$/.test(e.key)) G.dir = 0; });
+  $('go').onclick = $('more').onclick = round; $('skip').onclick = end;
+  $('game').hidden = false;
+}
+function drawItem(x, k, scale = 1) {
+  x.save(); x.translate(k.x, k.y); x.scale(scale, scale); x.rotate(Math.sin(k.a * 2) * .22);
+  if (k.kind === 'coal') {
+    x.beginPath(); [[-20, 4], [-13, -15], [5, -19], [20, -6], [16, 14], [-6, 18]].forEach(q => x.lineTo(...q)); x.closePath();
+    x.fillStyle = '#171214'; x.fill(); x.strokeStyle = '#8f8587'; x.lineWidth = 2; x.stroke();
+    x.beginPath(); x.moveTo(-6, -8); x.lineTo(3, 0); x.lineTo(-2, 9); x.stroke();
+  } else {
+    const gold = k.kind === 'gold';
+    x.fillStyle = gold ? '#ffc640' : k.c ? '#c4202f' : '#fff6ef'; x.fillRect(-19, -13, 38, 32);
+    x.fillStyle = gold ? '#fff6ef' : k.c ? '#ffc9cf' : '#c4202f'; x.fillRect(-4, -13, 8, 32); x.fillRect(-22, -17, 44, 9);
+    x.beginPath(); x.ellipse(-9, -22, 9, 5, .5, 0, 7); x.ellipse(9, -22, 9, 5, -.5, 0, 7); x.fill();
+  }
+  x.restore();
+}
+/* Noel Baba: kızağın konumu x, gidiş yönü dir. Ekranı geçer, dışarıda döner, geri gelir. */
+let santa = null;
+const SLEIGH = .85, TEAM = 175 * SLEIGH;
+function stepSanta(dt, W) {
+  santa ??= { x: -TEAM, dir: 1, t: 0, toss: 0, thrown: false, at: Math.random() * .9 };
+  santa.t += dt; santa.toss = Math.max(0, santa.toss - dt * 3);
+  santa.x += santa.dir * Math.max(150, W * .4) * dt;
+  if (santa.dir > 0 ? santa.x > W + 50 : santa.x < -50) {
+    santa.dir *= -1; santa.thrown = false; santa.at = Math.random() * .9; santa.x = santa.dir > 0 ? -TEAM : W + TEAM; audio.fx('sleigh');
+  }
+}
+function drawSanta(x, y, who = santa, scale = SLEIGH, horn = '#ffe3a8', rein = '#ffc9cf') {
+  const { t } = who, line = (c, w, ...p) => { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); p.forEach(q => x.lineTo(...q)); x.stroke(); };
+  const blob = (c, a, b, rx, ry, rot = 0) => { x.fillStyle = c; x.beginPath(); x.ellipse(a, b, rx, ry, rot, 0, 7); x.fill(); };
+  x.save(); x.translate(who.x, y + Math.sin(t * 3) * 5); x.scale(who.dir * scale, scale); x.rotate(Math.sin(t * 3 + 1) * .04);
+  x.lineCap = x.lineJoin = 'round';
+  /* Geyikler */
+  for (let i = 0; i < 3; i++) {
+    const cx = 66 + i * 38, cy = Math.sin(t * 9 - i * 1.3) * 3 - 2, gait = t * 13 - i, fur = '#c48d62', dark = '#9c6a45';
+    [[-9, 0, dark], [8, 2.4, dark], [-6, 3.1, fur], [11, 5.5, fur]].forEach(([lx, ph, c]) => { const k = Math.sin(gait + ph) * 7; line(c, 3, [cx + lx, cy + 3], [cx + lx + k * .5, cy + 11], [cx + lx + k, cy + 18]); });
+    blob(fur, cx, cy, 14, 7.5); blob('#fff6ef', cx - 14, cy - 3, 3.5, 2.5);
+    line(fur, 7, [cx + 10, cy - 2], [cx + 15, cy - 13]); blob(fur, cx + 19, cy - 15, 7, 4.500, .25);
+    line(horn, 1.8, [cx + 14, cy - 18], [cx + 10, cy - 29]); line(horn, 1.8, [cx + 12, cy - 23], [cx + 17, cy - 28]); line(horn, 1.8, [cx + 11, cy - 26], [cx + 5, cy - 28]);
+    line('#c4202f', 3, [cx + 8, cy - 7], [cx + 15, cy - 5]);
+    blob('#171214', cx + 19, cy - 16.500, 1.2, 1.2); blob(i === 2 ? '#ff4b55' : '#171214', cx + 25.500, cy - 13.500, i === 2 ? 3.2 : 1.8, i === 2 ? 3.2 : 1.8);
+  }
+  line(rein, 1.5, [16, -8], [66, -5], [104, -5], [142, -5]);
+  /* Çuval, Noel Baba, kızak */
+  blob('#a8764e', -17, -14, 15, 17); line('#ffe3a8', 3, [-22, -29], [-12, -30]);
+  blob('#e2313f', 6, -10, 12, 15);
+  const lift = who.toss * 16; line('#e2313f', 7, [4, -14], [-6, -12 - lift]); blob('#fff', -8, -13 - lift, 4, 4);
+  blob('#ffd9c2', 8, -28, 8, 8); blob('#fff', 9, -22, 8.500, 7); blob('#171214', 11, -30, 1.2, 1.2); blob('#f08a86', 15, -27, 2.2, 2);
+  x.fillStyle = '#e2313f'; x.beginPath(); x.moveTo(0, -33); x.quadraticCurveTo(4, -50, -12, -43); x.quadraticCurveTo(4, -52, 16, -34); x.fill();
+  line('#fff', 4.500, [0, -33], [16, -34]); blob('#fff', -12, -43, 3.500, 3.500);
+  x.fillStyle = '#a5172a'; x.beginPath(); x.moveTo(-34, -20); x.quadraticCurveTo(-26, -4, -6, -5); x.lineTo(14, -5); x.quadraticCurveTo(24, -6, 27, -17); x.quadraticCurveTo(34, 12, 14, 12); x.lineTo(-20, 12); x.quadraticCurveTo(-36, 8, -34, -20); x.fill();
+  line('#ffc640', 2.500, [-33, -19], [-26, -8], [-6, -5], [14, -5], [23, -9], [27, -17]);
+  line('#ffc640', 2.500, [-14, 12], [-14, 19]); line('#ffc640', 2.500, [12, 12], [12, 19]); line('#ffc640', 3, [-30, 19], [24, 19], [32, 15], [34, 9]);
+  x.restore();
+}
+/* Alan geniş ekranda 520 pikselle sınırlı; düşme süresi ekran boyundan bağımsız, zorluk her telefonda aynı. */
+function stepGame(x, dt, W, H) {
+  const field = Math.min(W, 520), edge = (W - field) / 2, sky = $('bar').getBoundingClientRect().bottom + 6;
+  const top = H - Math.min(150, H * .24), fall = top - sky;
+  const half = Math.min(BASKET * 1.03, field * BASKET / 390), deep = 42;
+  G.stun = Math.max(0, G.stun - dt);
+  if (!G.over) { G.left = Math.max(0, G.left - dt); G.clock(); }
+  G.x = Math.min(W - edge - half, Math.max(edge + half, G.x + G.dir * dt * field * .9));
+  const flight = sky + 48, lo = edge + 30, hi = edge + field - 30; stepSanta(dt, W);
+  const pace = () => fall * (.38 + Math.random() * .13) * (1 + SPEEDUP * (1 - G.left / SECONDS));
+  if (!G.over && (G.next -= dt) <= 0) {
+    G.next = SPAWN + Math.random() * .3;
+    /* Gökten hediye ve kömür yağar. */
+    G.items.push({ x: lo + Math.random() * (hi - lo), y: sky - 24, v: pace(), vx: 0, a: Math.random() * 6, kind: Math.random() < COAL ? 'coal' : 'gift', c: Math.random() < .5 });
+  }
+  /* Altın paketi yalnızca Noel Baba atar: her geçişte bir tane, rastgele bir noktada, çapraz. */
+  const sack = santa.x - santa.dir * 14, gone = santa.dir > 0 ? sack - lo : hi - sack;
+  if (!G.over && !santa.thrown && gone > santa.at * (hi - lo)) {
+    const y = flight + 6, v = pace(), to = Math.min(hi, Math.max(lo, sack + (Math.random() * 2 - 1) * field * THROW));
+    G.items.push({ x: sack, y, v, vx: (to - sack) * v / (top - y), a: Math.random() * 6, kind: 'gold' }); santa.thrown = true; santa.toss = 1;
+  }
+  for (const k of [...G.items]) {
+    if (G.over) break;
+    const was = k.y; k.y += k.v * dt; k.x += k.vx * dt; k.a += dt;
+    if (was < top && k.y >= top && Math.abs(k.x - G.x) < half + 10 && !G.stun) { G.items.splice(G.items.indexOf(k), 1); G.hit(k, top - 26); }
+    else if (k.y > H + 30) { G.items.splice(G.items.indexOf(k), 1); if (k.kind !== 'coal') G.miss(k, H - 24); }
+  }
+  x.save(); x.beginPath(); x.rect(0, sky, W, H); x.clip();
+  for (const k of G.items) drawItem(x, k, ITEM);
+  drawSanta(x, flight);
+  x.restore();
+  x.save(); x.translate(G.x + (G.stun ? Math.sin(G.stun * 60) * 5 : 0), top); x.globalAlpha = G.stun ? .55 : 1;
+  x.fillStyle = '#c4202f'; x.beginPath(); x.moveTo(-half, 0); x.lineTo(half, 0); x.quadraticCurveTo(half * 1.05, deep - 2, half * .6, deep); x.lineTo(-half * .6, deep); x.quadraticCurveTo(-half * 1.05, deep - 2, -half, 0); x.fill();
+  x.fillStyle = '#ffc9cf'; x.beginPath(); x.roundRect ? x.roundRect(-half - 7, -9, half * 2 + 14, 20, 10) : x.rect(-half - 7, -9, half * 2 + 14, 20); x.fill();
+  x.restore();
+  G.pops = G.pops.filter(p => (p.t += dt) < .8);
+  x.save(); x.textAlign = 'center'; x.font = '900 28px Fraunces, serif';
+  for (const p of G.pops) { x.globalAlpha = 1 - p.t / .8; x.fillStyle = p.bad ? '#ff9b9b' : '#ffe3a8'; x.fillText(p.text, p.x, p.y - p.t * 60); }
+  x.restore();
+}
+/* Paylaşım kartı: 1080x1920 hikâye boyutu. Hediye alınacak kişi bilerek karta yazılmaz. */
+async function makeCard(name, wish) {
+  const now = new Date(), year = now.getFullYear() + (now.getMonth() > 5 ? 1 : 0), all = `Mutlu yıllar! Sevgiler, ${year} ${name} ${wish}`;
+  try { await Promise.all([document.fonts.load('900 100px Fraunces', all), document.fonts.load('500 50px Figtree', all)]); } catch {}
+  const W = 1080, H = 1920, c = el('canvas', { width: W, height: H }), x = c.getContext('2d');
+  const box = (a, b, w, h, q) => { x.beginPath(); x.roundRect ? x.roundRect(a, b, w, h, q) : x.rect(a, b, w, h); };
+  const dot = (color, a, b, q) => { x.fillStyle = color; x.beginPath(); x.arc(a, b, q, 0, 7); x.fill(); };
+  /* Paket kâğıdı çerçeve */
+  x.fillStyle = '#c4202f'; x.fillRect(0, 0, W, H);
+  const motif = new Path2D('M30 14v32M16 22l28 16M44 22L16 38M90 72l-13 18h8l-11 16h32L95 90h8zM90 106v7');
+  x.strokeStyle = '#ffc9cf'; x.lineWidth = 3; x.lineCap = x.lineJoin = 'round';
+  for (let a = 0; a < W; a += 120) for (let b = 0; b < H; b += 120) { x.save(); x.translate(a, b); x.stroke(motif); x.restore(); dot('#ffc9cf', a + 90, b + 30, 5); dot('#ffc9cf', a + 30, b + 90, 5); }
+  /* Gece */
+  x.save(); box(64, 64, W - 128, H - 128, 28); x.clip();
+  x.fillStyle = '#0f3b33'; x.fillRect(0, 0, W, H);
+  x.globalAlpha = .1; dot('#fff0d6', 540, 560, 380); x.globalAlpha = 1; dot('#fff0d6', 540, 560, 310);
+  for (let i = 0; i < 130; i++) {
+    const a = Math.random() * W, b = Math.random() * 1560;
+    if (b > 890 && b < 1490 && a > 120 && a < 960) continue; /* yazının arasına düşmesin */
+    x.globalAlpha = .35 + Math.random() * .5; dot('#fff6ef', a, b, 2 + Math.random() * 6);
+  }
+  x.globalAlpha = 1;
+  drawSanta(x, 600, { x: 540 - 66 * 3.7, dir: 1, t: .35, toss: .6 }, 3.7, '#7a4a2c', '#c4202f');
+  /* Karlı tepeler, çamlar, hediyeler */
+  const hill = (color, y, k) => { x.fillStyle = color; x.beginPath(); x.moveTo(0, y); x.bezierCurveTo(300, y - k, 520, y + k, 1080, y - k * .6); x.lineTo(1080, H); x.lineTo(0, H); x.fill(); };
+  const pine = (a, b, q, color) => { x.fillStyle = '#6b4226'; x.fillRect(a - 8 * q, b - 14 * q, 16 * q, 26 * q); x.fillStyle = color;
+    for (let i = 0; i < 3; i++) { const w = (62 - i * 14) * q, y = b - (12 + i * 40) * q; x.beginPath(); x.moveTo(a - w, y); x.lineTo(a, y - 70 * q); x.lineTo(a + w, y); x.fill(); } };
+  hill('#2a6b5d', 1610, 50);
+  pine(170, 1660, 1.25, '#17503f'); pine(300, 1690, .8, '#1d5f4c'); pine(930, 1640, 1.4, '#17503f'); pine(800, 1680, .85, '#1d5f4c');
+  hill('#fff6ef', 1690, 36);
+  drawItem(x, { x: 470, y: 1690, a: 0, kind: 'gift', c: true }, 2.4); drawItem(x, { x: 620, y: 1700, a: 0, kind: 'gold' }, 2); drawItem(x, { x: 548, y: 1732, a: 0, kind: 'gift', c: true }, 1.7);
+  x.restore();
+  /* Yazılar */
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.fillStyle = '#ffc9cf'; x.font = '900 128px Fraunces, serif'; x.fillText('Mutlu yıllar!', 540, 1030);
+  x.font = '900 76px Fraunces, serif'; x.fillStyle = '#ffc640'; x.fillText(year, 540, 1124);
+  x.fillStyle = '#fff6ef'; x.font = '500 46px Figtree, sans-serif';
+  const lines = ['']; for (const w of wish.split(' ')) { const t = (lines.at(-1) + ' ' + w).trim(); if (x.measureText(t).width > 780) lines.push(w); else lines[lines.length - 1] = t; }
+  lines.forEach((t, i) => x.fillText(t, 540, 1212 + i * 62));
+  x.fillStyle = '#ffc9cf'; let size = 60; const sign = `Sevgiler, ${name}`;
+  do x.font = `900 ${size}px Fraunces, serif`; while (x.measureText(sign).width > 820 && (size -= 2) > 24);
+  x.fillText(sign, 540, 1212 + lines.length * 62 + 44);
+  const blob = await new Promise(done => c.toBlob(done, 'image/png'));
+  return { file: new File([blob], 'yilbasi-karti.png', { type: 'image/png' }), url: URL.createObjectURL(blob), alt: `Noel Babalı yılbaşı kartı. Mutlu yıllar! ${wish} ${sign}` };
+}
+async function shareCard(card, opener) {
+  const { file, url, alt } = await card, can = !!navigator.canShare?.({ files: [file] });
+  $('card').src = $('save').href = url; $('card').alt = alt;
+  $('send').hidden = !can;
+  $('hint').textContent = (can ? "Paylaş'a bas, listeden Instagram'ı seç." : "Resmi indir, Instagram'da hikâyene ekle.") + ' Kime hediye aldığın kartta yazmıyor.';
+  $('send').onclick = async () => { try { await navigator.share({ files: [file] }); } catch (e) { if (e.name !== 'AbortError') $('hint').textContent = "Paylaşım açılamadı. Resmi indirip Instagram'dan ekleyebilirsin."; } };
+  const close = () => { $('share').hidden = true; removeEventListener('keydown', esc); opener.focus({ preventScroll: true }); }, esc = e => { if (e.key === 'Escape') close(); };
+  addEventListener('keydown', esc); $('close').onclick = close;
+  $('share').hidden = false; (can ? $('send') : $('save')).focus({ preventScroll: true });
+}
+function snow() {
+  if (calm()) return;
+  const c = $('snow'), x = c.getContext('2d'), r = Math.min(devicePixelRatio || 1, 2);
+  let W, H; const size = () => { W = c.clientWidth; H = c.clientHeight; c.width = W * r; c.height = H * r; x.setTransform(r, 0, 0, r, 0, 0); };
+  size(); addEventListener('resize', size);
+  const f = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), s: 1 + Math.random() * 3, p: Math.random() * 7 }));
+  let last = performance.now();
+  (function tick(t) {
+    const dt = Math.min(Math.max(t - last, 0), 50) / 1000; last = t;
+    x.clearRect(0, 0, W, H); x.fillStyle = G ? 'rgba(255,246,239,.22)' : 'rgba(255,246,239,.6)'; x.beginPath();
+    for (const k of f) { k.y += dt * k.s * 14 / H; if (k.y > 1.02) k.y = -.02;
+      const px = k.x * W + Math.sin(t / 1500 + k.p) * 14, py = k.y * H; x.moveTo(px + k.s, py); x.arc(px, py, k.s, 0, 7); }
+    x.fill(); if (G) { if (!G.over || G.score >= GOAL) stepGame(x, dt, W, H); }
+    else if ($('gift').classList.contains('show')) { stepSanta(dt, W); drawSanta(x, H * .88); } requestAnimationFrame(tick);
+  })(last);
+}
+
+addEventListener('hashchange', () => location.reload());
+const code = location.hash.slice(1);
+if (!code) host();
+else try { gift(unpack(code)); } catch {
+  $('host').hidden = false;
+  document.querySelector('.sheet').replaceChildren(el('h1', { textContent: 'Bu paket açılmıyor' }), el('p', { className: 'lead', textContent: 'Link eksik kopyalanmış olabilir. Çekilişi yapan kişiden linki yeniden göndermesini iste.' }));
+}
+</script>
+</body>
+</html>
